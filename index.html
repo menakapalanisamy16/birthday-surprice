@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Agila 🎂</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Poppins,sans-serif;
+  background:#fff7fb;
+  color:#4a3040;
+  overflow-x:hidden;
+}
+#intro{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ffd6e8,#fff3f8,#eadcff);
+  transition:opacity .8s,visibility .8s;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-card{text-align:center;padding:30px}
+.gift{
+  width:120px;height:100px;margin:0 auto 25px;
+  position:relative;cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+.gift .box{position:absolute;left:10px;bottom:0;width:100px;height:70px;background:#e95b93;border-radius:8px}
+.gift .lid{position:absolute;left:5px;top:20px;width:110px;height:25px;background:#c83f78;border-radius:6px}
+.gift .ribbon-v{position:absolute;left:52px;top:20px;width:16px;height:70px;background:#ffd76a;z-index:2}
+.gift .ribbon-h{position:absolute;left:10px;top:24px;width:100px;height:13px;background:#ffd76a;z-index:2}
+.bow:before,.bow:after{content:"";position:absolute;top:2px;width:30px;height:22px;background:#ffd76a;border-radius:50% 50% 10% 50%}
+.bow:before{left:33px;transform:rotate(28deg)}
+.bow:after{left:58px;transform:rotate(-28deg)}
+.intro-card h2{font-size:1.5rem;margin-bottom:8px}
+.intro-card p{opacity:.75}
+
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 20% 20%,#ffe1ef,transparent 35%),
+             radial-gradient(circle at 80% 80%,#e8dcff,transparent 35%),
+             #fff8fc;
+  padding:40px 20px;
+}
+.hero-content{position:relative;z-index:3;max-width:800px}
+.small{letter-spacing:4px;text-transform:uppercase;font-size:.75rem;color:#a65a7d}
+.hero h1{
+  font-family:Pacifico,cursive;font-size:clamp(3.3rem,12vw,7rem);
+  color:#d84982;text-shadow:0 8px 30px #d8498230;
+  margin:10px 0;
+  animation:float 3s ease-in-out infinite;
+}
+.hero h3{font-weight:400;font-size:clamp(1rem,3vw,1.4rem)}
+.scroll{margin-top:45px;display:inline-block;color:#8c6074;font-size:.8rem}
+.scroll span{display:block;margin:10px auto;width:20px;height:30px;border:2px solid #b7839b;border-radius:15px;position:relative}
+.scroll span:after{content:"";position:absolute;top:5px;left:7px;width:3px;height:7px;border-radius:3px;background:#b7839b;animation:scrollDot 1.5s infinite}
+
+section{padding:85px 20px;position:relative}
+.section-inner{max-width:1000px;margin:auto}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-family:Pacifico,cursive;color:#c8497c;font-size:2.4rem}
+.section-title p{opacity:.7;margin-top:8px}
+
+.photo-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.photo-card{
+  background:white;padding:10px;border-radius:22px;
+  box-shadow:0 15px 40px #7d3b5c18;
+  transform:rotate(-2deg);
+  transition:.5s;
+}
+.photo-card:nth-child(2){transform:rotate(2deg)}
+.photo-card:hover{transform:translateY(-10px) rotate(0)}
+.photo-card img{width:100%;height:470px;object-fit:cover;border-radius:15px;display:block}
+.photo-card:nth-child(2) img{object-position:center 30%}
+
+.message{
+  background:linear-gradient(135deg,#fff,#fff1f7);
+  border-radius:30px;padding:45px 30px;text-align:center;
+  box-shadow:0 15px 50px #7d3b5c14;
+}
+.message p{font-size:1.05rem;line-height:2;max-width:700px;margin:auto}
+.message .quote{font-family:Pacifico,cursive;font-size:1.7rem;color:#d04c82;margin-bottom:20px}
+
+.timeline{display:grid;gap:18px;max-width:700px;margin:auto}
+.memory{
+  padding:24px;border-radius:20px;background:#fff;
+  box-shadow:0 10px 30px #7d3b5c12;
+  border-left:5px solid #e477a2;
+}
+.memory strong{color:#c8497c}
+
+.final{
+  min-height:75vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;background:#241622;color:white;overflow:hidden;
+}
+.final h2{font-family:Pacifico,cursive;color:#ffd1e4;font-size:clamp(2.5rem,9vw,5rem)}
+.final p{max-width:650px;margin:20px auto;line-height:1.9;color:#f5dfe9}
+.btn{
+  border:0;background:#f06d9e;color:white;padding:13px 24px;
+  border-radius:30px;font:inherit;cursor:pointer;
+  box-shadow:0 10px 25px #0003;margin-top:15px;
+}
+#musicBtn{
+  position:fixed;right:18px;bottom:18px;z-index:50;
+  width:48px;height:48px;border:0;border-radius:50%;
+  background:#d95187;color:white;font-size:20px;cursor:pointer;
+  box-shadow:0 8px 25px #0003;
+}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
+.heart{
+  position:fixed;bottom:-30px;pointer-events:none;z-index:2;
+  animation:rise linear forwards;opacity:.65;
+}
+@keyframes bounce{50%{transform:translateY(-12px)}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes scrollDot{50%{transform:translateY(9px);opacity:.3}}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+@media(max-width:650px){
+  section{padding:65px 16px}
+  .photo-grid{grid-template-columns:1fr}
+  .photo-card img{height:440px}
+  .message{padding:32px 20px}
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="intro-card">
+    <div class="gift" id="gift" aria-label="Open birthday surprise">
+      <div class="bow"></div>
+      <div class="lid"></div>
+      <div class="box"></div>
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+    </div>
+    <h2>There's a little surprise for you 🎁</h2>
+    <p>Tap the gift to open it...</p>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<button id="musicBtn" title="Music">🎵</button>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="small">A little birthday page made with friendship 💗</div>
+    <h1>Happy Birthday<br>Agila! 🎂</h1>
+    <h3>Today is all about celebrating you ✨</h3>
+    <div class="scroll">Scroll for your surprise<span></span></div>
+  </div>
+</header>
+
+<section>
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>Some Beautiful Memories 📸</h2>
+      <p>Two moments, one lovely friendship.</p>
+    </div>
+    <div class="photo-grid">
+      <div class="photo-card"><img src="friendship.jpg" alt="Agila and friend"></div>
+      <div class="photo-card"><img src="agila.jpg" alt="Agila"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>A Message For You 💌</h2>
+    </div>
+    <div class="message">
+      <div class="quote">“Good friends make ordinary moments feel special.”</div>
+      <p>
+        Happy Birthday Agila! 🥳<br><br>
+        Wishing you a year filled with happiness, peaceful moments,
+        new opportunities and lots of reasons to smile. Keep being the
+        wonderful person you are. May all the little things you wish for
+        slowly find their way to you.<br><br>
+        Thank you for all the laughs, conversations and memories.
+        Here's to many more beautiful moments, silly talks and unforgettable
+        memories together. 💕<br><br>
+        <strong>Have the happiest birthday, Agila! 🎂✨</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="section-title">
+      <h2>Birthday Wishes 🌸</h2>
+      <p>A few things I wish for you this year...</p>
+    </div>
+    <div class="timeline">
+      <div class="memory"><strong>More smiles 😊</strong><br>May your days have more reasons to smile than reasons to worry.</div>
+      <div class="memory"><strong>Beautiful memories ✨</strong><br>May this year give you moments you'll remember for a long, long time.</div>
+      <div class="memory"><strong>Big dreams 🌟</strong><br>May you get closer to everything you've been working and hoping for.</div>
+      <div class="memory"><strong>Good people 💕</strong><br>May you always be surrounded by people who genuinely care about you.</div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div>
+    <div class="small" style="color:#d9a9bc">One last thing...</div>
+    <h2>Stay happy.<br>Stay you. 💗</h2>
+    <p>
+      No matter how busy life gets, I hope we always have reasons to laugh,
+      talk and create more memories. Once again, wishing you the happiest
+      birthday, Agila! 🎂
+    </p>
+    <button class="btn" onclick="celebrate()">Celebrate Again 🎉</button>
+  </div>
+</section>
+
+<script>
+/* ---------- Birthday music using Web Audio API ---------- */
+let audioCtx, playing=false, timer=null;
+const notes = {
+  C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392.00,A4:440.00,B4:493.88,
+  C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880
+};
+const melody=[
+  ["G4",.35],["G4",.35],["A4",.7],["G4",.7],["C5",.7],["B4",1.0],
+  ["G4",.35],["G4",.35],["A4",.7],["G4",.7],["D5",.7],["C5",1.0],
+  ["G4",.35],["G4",.35],["G5",.7],["E5",.7],["C5",.7],["B4",.7],["A4",1.0],
+  ["F5",.35],["F5",.35],["E5",.7],["C5",.7],["D5",.7],["C5",1.2]
+];
+
+function startMusic(){
+  if(playing)return;
+  audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+  playing=true;
+  document.getElementById("musicBtn").textContent="🔊";
+  let t=audioCtx.currentTime+.1;
+  const playNote=(name,dur,start)=>{
+    const o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type="sine"; o.frequency.value=notes[name];
+    g.gain.setValueAtTime(.0001,start);
+    g.gain.exponentialRampToValueAtTime(.12,start+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,start+dur-.03);
+    o.connect(g).connect(audioCtx.destination); o.start(start); o.stop(start+dur);
+  };
+  melody.forEach(([n,d])=>{playNote(n,d*.8,t); t+=d*.78});
+  timer=setTimeout(()=>{playing=false;document.getElementById("musicBtn").textContent="🎵";},t-audioCtx.currentTime+200);
+}
+document.getElementById("musicBtn").onclick=startMusic;
+
+document.getElementById("gift").onclick=()=>{
+  document.getElementById("intro").classList.add("hide");
+  startMusic();
+  celebrate();
+};
+
+function celebrate(){
+  const c=document.getElementById("confetti"),ctx=c.getContext("2d");
+  c.width=innerWidth;c.height=innerHeight;
+  let pieces=[];
+  for(let i=0;i<170;i++) pieces.push({
+    x:innerWidth/2+(Math.random()-.5)*innerWidth,
+    y:-20-Math.random()*innerHeight*.3,
+    r:Math.random()*7+3,
+    vy:Math.random()*4+2,
+    vx:(Math.random()-.5)*4,
+    rot:Math.random()*6.28,
+    vr:(Math.random()-.5)*.25
+  });
+  let start=performance.now();
+  function frame(now){
+    ctx.clearRect(0,0,c.width,c.height);
+    pieces.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.rot+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
+      ctx.fillStyle=`hsl(${Math.random()*360},75%,65%)`;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.8);ctx.restore();
+    });
+    if(now-start<3600) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,c.width,c.height);
+  }
+  requestAnimationFrame(frame);
+}
+
+function heartRain(){
+  const h=document.createElement("div");h.className="heart";
+  h.textContent=["💗","💖","💕","✨","🌸"][Math.floor(Math.random()*5)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=(14+Math.random()*18)+"px";
+  h.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(heartRain,850);
+window.addEventListener("resize",()=>{const c=document.getElementById("confetti");c.width=innerWidth;c.height=innerHeight});
+</script>
+</body>
+</html>
